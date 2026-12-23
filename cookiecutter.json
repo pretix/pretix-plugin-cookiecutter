@@ -8,5 +8,16 @@
 	"short_description": "Short description",
 	"license": ["Apache", "pretix Enterprise"],
 	"min_basever": "2.7.0",
-	"category": ["FEATURE", "PAYMENT", "INTEGRATION", "CUSTOMIZATION", "FORMAT", "API"]
+	"category": [
+		"FEATURE",
+		"PAYMENT",
+		"INTEGRATION",
+		"CUSTOMIZATION",
+		"FORMAT",
+		"API"
+	],
+	"include_sbom_workflow": false,
+	"__prompts__": {
+		"include_sbom_workflow": "Include SBOM upload workflow? (pretix internal use only, requires an upload token)"
+	}
 }
