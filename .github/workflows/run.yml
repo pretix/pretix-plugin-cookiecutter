@@ -13,9 +13,9 @@ jobs:
     steps:
       - name: Install system dependencies
         run: sudo apt update && sudo apt install gettext
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python 3.11
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: 3.11
       - name: Install cookiecutter
@@ -30,6 +30,13 @@ jobs:
         working-directory: pretix-superplugin
       - name: Install Dependencies
         run: pip3 install isort flake8 black docformatter twine check-manifest pytest pytest-django -Ue .
+        working-directory: pretix-superplugin
+      - name: Check that SBOM workflow is not included by default
+        run: |
+          if [ -e .github/workflows/sbom.yml ]; then
+            echo "::error::sbom.yml must only be generated when opted in"
+            exit 1
+          fi
         working-directory: pretix-superplugin
       - name: Run isort
         run: isort -c .
